@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Bevásárlólista{% endblock %}
+
+{% block content %}
+  <h1>Bevásárlólista</h1>
+
+  <!-- Új tétel hozzáadása -->
+  <form method="post" action="{{ url_for('bevasarlolista') }}">
+    <input type="text" name="nev" placeholder="Pl. Tej" required>
+    <input type="text" name="mennyiseg" placeholder="Mennyiség (pl. 2 l)">
+    <button type="submit">Hozzáadás</button>
+  </form>
+
+  <hr>
+
+  {% if items %}
+    <ul>
+      {% for item in items %}
+        <li>
+          <!-- Szerkesztő űrlap -->
+          <form method="post" action="{{ url_for('szerkeszt_item', item_id=item.id) }}" style="display:inline;">
+            <input type="text" name="nev" value="{{ item.nev }}" required>
+            <input type="text" name="mennyiseg" value="{{ item.mennyiseg }}">
+            <button type="submit">Mentés</button>
+          </form>
+
+          <!-- Törlés űrlap -->
+          <form method="post" action="{{ url_for('torol_item', item_id=item.id) }}" style="display:inline;">
+            <button type="submit">Törlés</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Még nincs tétel a listán.</p>
+  {% endif %}
+{% endblock %}

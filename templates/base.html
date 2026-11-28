@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Homelab oldal{% endblock %}</title>
+</head>
+<body>
+    <nav>
+    <a href="/">Főoldal</a> |
+    <a href="/bevasarlo">Bevásárlólista</a>
+</nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>
